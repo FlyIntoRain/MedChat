@@ -1,0 +1,34 @@
+# ==========================================
+# MedChatSim 后端依赖清单 (Backend Requirements)
+# 运行安装命令: pip install -r requirements.txt
+# ==========================================
+
+# --- 核心 Web 框架 (API & 服务器) ---
+fastapi>=0.100.0            # 现代高性能异步 Web 框架
+uvicorn[standard]>=0.23.0   # 运行 FastAPI 的 ASGI 服务器
+
+# --- 数据验证与配置管理 ---
+pydantic>=2.4.0             # 数据格式验证与 JSON 解析
+pydantic-settings>=2.0.0    # 环境变量与配置统一管理
+
+# --- 数据库 (PostgreSQL 持久化) ---
+sqlalchemy>=2.0.0           # Python 届最主流的 ORM 框架 (支持异步)
+asyncpg>=0.28.0             # PostgreSQL 的高性能异步驱动
+
+# --- 缓存与多轮对话记忆 (Redis) ---
+redis>=5.0.0                # Redis 客户端 (原生支持 asyncio)
+
+# --- AI 大模型调用 ---
+openai>=1.0.0               # OpenAI 官方 SDK (完美兼容 DeepSeek/GLM/通义千问等)
+
+# --- 工具与辅助库 ---
+python-dotenv>=1.0.0        # 用于读取 .env 文件中的机密环境变量
+
+# ==========================================
+# 选装依赖 (根据后续进阶任务按需取消注释)
+# ==========================================
+
+# --- 语音交互进阶 (VAD与异步网络请求) ---
+# aiohttp>=3.9.0            # 用于异步调用第三方 ASR/TTS 语音接口
+# webrtcvad>=2.0.10         # 传统的轻量级自动静音检测算法 (VAD)
+# torchaudio>=2.1.0         # 若使用深度学习版 Silero VAD 则需要此项
